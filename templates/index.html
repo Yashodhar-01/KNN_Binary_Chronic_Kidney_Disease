@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CKD Prediction | Vihara Tech</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Anton&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff4e6, #ffdfc7, #ffd1c1);
+            padding: 35px 15px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            font-family: 'Anton', sans-serif;
+            font-size: 38px;
+            color: #e34b20;
+            letter-spacing: 2px;
+        }
+
+        .header h2 {
+            color: #292929;
+            margin-top: 8px;
+            font-size: 25px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.10);
+        }
+
+        .section-title {
+            color: #e34b20;
+            font-size: 17px;
+            font-weight: 700;
+            margin: 25px 0 15px;
+            padding-bottom: 9px;
+            border-bottom: 2px solid #ffe0d4;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 25px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            outline: none;
+            font-size: 13px;
+            background: #fff;
+            color: #333;
+        }
+
+        input:focus, select:focus {
+            border-color: #f05a28;
+            box-shadow: 0 0 5px rgba(240,90,40,0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #f15a24, #e52b19);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 15px rgba(229,43,25,0.25);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .positive {
+            background: #ffe3df;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+
+        .negative {
+            background: #e1f5e9;
+            color: #168344;
+            border: 1px solid #a5d6b7;
+        }
+
+        .neutral {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffe08a;
+        }
+
+        .footer {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-top: 22px;
+        }
+
+        @media(max-width: 650px) {
+            .form-card {
+                padding: 22px 17px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .brand {
+                font-size: 31px;
+            }
+
+            .header h2 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="brand">VIHARA TECH</div>
+        <h2>Chronic Kidney Disease Prediction</h2>
+        <p>Machine Learning Based KNN Classification System</p>
+    </div>
+
+    <div class="form-card">
+
+        <form action="/predict" method="POST">
+
+            <!-- 1. BASIC INFORMATION -->
+            <div class="section-title">1. Basic Information</div>
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Age (Years)</label>
+                    <input type="number" name="age" step="any" min="0" placeholder="Enter age" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Blood Pressure (mmHg)</label>
+                    <input type="number" name="bp" step="any" min="0" placeholder="Enter blood pressure" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Specific Gravity (SG)</label>
+                    <select name="sg" required>
+                        <option value="">Select</option>
+                        <option value="1.005">1.005</option>
+                        <option value="1.010">1.010</option>
+                        <option value="1.015">1.015</option>
+                        <option value="1.020">1.020</option>
+                        <option value="1.025">1.025</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Albumin (AL)</label>
+                    <select name="al" required>
+                        <option value="">Select</option>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Sugar (SU)</label>
+                    <select name="su" required>
+                        <option value="">Select</option>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- 2. URINE TEST -->
+            <div class="section-title">2. Urine Test Results</div>
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Red Blood Cells (RBC)</label>
+                    <select name="rbc" required>
+                        <option value="">Select</option>
+                        <option value="normal">Normal</option>
+                        <option value="abnormal">Abnormal</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Pus Cell (PC)</label>
+                    <select name="pc" required>
+                        <option value="">Select</option>
+                        <option value="normal">Normal</option>
+                        <option value="abnormal">Abnormal</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Pus Cell Clumps (PCC)</label>
+                    <select name="pcc" required>
+                        <option value="">Select</option>
+                        <option value="present">Present</option>
+                        <option value="notpresent">Not Present</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Bacteria (BA)</label>
+                    <select name="ba" required>
+                        <option value="">Select</option>
+                        <option value="present">Present</option>
+                        <option value="notpresent">Not Present</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- 3. BLOOD TEST -->
+            <div class="section-title">3. Blood Test Results</div>
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Blood Glucose Random (BGR)</label>
+                    <input type="number" name="bgr" step="any" min="0" placeholder="Enter BGR" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Blood Urea (BU)</label>
+                    <input type="number" name="bu" step="any" min="0" placeholder="Enter blood urea" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Serum Creatinine (SC)</label>
+                    <input type="number" name="sc" step="any" min="0" placeholder="Enter serum creatinine" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Sodium (SOD)</label>
+                    <input type="number" name="sod" step="any" min="0" placeholder="Enter sodium" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Potassium (POT)</label>
+                    <input type="number" name="pot" step="any" min="0" placeholder="Enter potassium" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Hemoglobin (HEMO)</label>
+                    <input type="number" name="hemo" step="any" min="0" placeholder="Enter hemoglobin" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Packed Cell Volume (PCV)</label>
+                    <input type="number" name="pcv" step="any" min="0" placeholder="Enter PCV" required>
+                </div>
+
+                <div class="input-group">
+                    <label>White Blood Cell Count (WC)</label>
+                    <input type="number" name="wc" step="any" min="0" placeholder="Enter WBC count" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Red Blood Cell Count (RC)</label>
+                    <input type="number" name="rc" step="any" min="0" placeholder="Enter RBC count" required>
+                </div>
+
+            </div>
+
+            <!-- 4. MEDICAL HISTORY -->
+            <div class="section-title">4. Medical History and Symptoms</div>
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Hypertension (HTN)</label>
+                    <select name="htn" required>
+                        <option value="">Select</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Diabetes Mellitus (DM)</label>
+                    <select name="dm" required>
+                        <option value="">Select</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Coronary Artery Disease (CAD)</label>
+                    <select name="cad" required>
+                        <option value="">Select</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Appetite</label>
+                    <select name="appet" required>
+                        <option value="">Select</option>
+                        <option value="good">Good</option>
+                        <option value="poor">Poor</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Pedal Edema (PE)</label>
+                    <select name="pe" required>
+                        <option value="">Select</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Anemia (ANE)</label>
+                    <select name="ane" required>
+                        <option value="">Select</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Predict Kidney Disease
+            </button>
+
+        </form>
+
+        {% if prediction_text %}
+        <div class="result {{ prediction_class }}">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+
+    </div>
+
+    <div class="footer">
+        © 2026 Vihara Tech | CKD Prediction Using KNN
+        <br>
+        Educational project only. Not intended for medical diagnosis.
+    </div>
+
+</div>
+
+</body>
+</html>
